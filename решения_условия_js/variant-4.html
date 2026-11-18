@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вариант 4</title>
+</head>
+<body>
+  <h1>Вариант 4: по остатку от деления</h1>
+  <p id="result"></p>
+  <script>
+    const input = prompt('Введите целое число x:');
+    const x = input === null || input.trim() === '' ? NaN : Number(input);
+    let message;
+
+    if (!Number.isInteger(x)) {
+      message = 'Ошибка: нужно ввести целое число.';
+    } else {
+      const r = ((x % 3) + 3) % 3;
+      let y;
+
+      if (r === 0) {
+        y = x * 2;
+        message = `Остаток 0 → y = ${y}`;
+      } else if (r === 1) {
+        y = x - 5;
+        message = `Остаток 1 → y = ${y}`;
+      } else {
+        y = x * x;
+        message = `Остаток 2 → y = ${y}`;
+      }
+    }
+
+    alert(message);
+    document.querySelector('#result').textContent = message;
+  </script>
+</body>
+</html>

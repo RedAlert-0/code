@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вариант 1</title>
+</head>
+<body>
+  <h1>Вариант 1: по знаку числа</h1>
+  <p id="result"></p>
+  <script>
+    const input = prompt('Введите число x:');
+    const x = input === null || input.trim() === '' ? NaN : Number(input);
+    let y;
+
+    if (!Number.isFinite(x)) {
+      document.querySelector('#result').textContent = 'Ошибка: нужно ввести число.';
+    } else {
+      if (x < 0) {
+        y = x * x + 2 * x;
+      } else if (x === 0) {
+        y = 1;
+      } else {
+        y = Math.sqrt(x) + 5;
+      }
+
+      const message = `При x = ${x} значение y = ${y}`;
+      alert(message);
+      document.querySelector('#result').textContent = message;
+    }
+  </script>
+</body>
+</html>

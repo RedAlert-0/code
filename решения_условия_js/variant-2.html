@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вариант 2</title>
+</head>
+<body>
+  <h1>Вариант 2: по диапазонам</h1>
+  <p id="result"></p>
+  <script>
+    const input = prompt('Введите число x:');
+    const x = input === null || input.trim() === '' ? NaN : Number(input);
+    let message;
+
+    if (!Number.isFinite(x)) {
+      message = 'Ошибка: нужно ввести число.';
+    } else if (x <= -3) {
+      const y = -x;
+      message = `x ≤ -3 → y = ${y}`;
+    } else if (x < 3) {
+      const y = Math.pow(x, 3);
+      message = `-3 < x < 3 → y = ${y}`;
+    } else {
+      const y = 2 * x - 1;
+      message = `x ≥ 3 → y = ${y}`;
+    }
+
+    alert(message);
+    document.querySelector('#result').textContent = message;
+  </script>
+</body>
+</html>

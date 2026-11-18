@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вариант 3</title>
+</head>
+<body>
+  <h1>Вариант 3: чётность и знак</h1>
+  <p id="result"></p>
+  <script>
+    const input = prompt('Введите целое число x:');
+    const x = input === null || input.trim() === '' ? NaN : Number(input);
+    let message;
+
+    if (!Number.isInteger(x)) {
+      message = 'Ошибка: нужно ввести целое число.';
+    } else if (x === 0) {
+      message = 'x = 0 → y = 0';
+    } else if (x > 0) {
+      if (x % 2 === 0) {
+        const y = x / 2;
+        message = `${x} чётное положительное → y = ${y}`;
+      } else {
+        const y = x + 10;
+        message = `${x} нечётное положительное → y = ${y}`;
+      }
+    } else {
+      const y = Math.abs(x);
+      message = `${x} отрицательное → y = ${y}`;
+    }
+
+    alert(message);
+    document.querySelector('#result').textContent = message;
+  </script>
+</body>
+</html>
